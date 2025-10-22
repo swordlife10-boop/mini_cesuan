@@ -1,0 +1,31 @@
+<!--pages/profile/profile.wxml-->
+<view class="profile-page">
+  <view class="header">
+    <button class="btn-primary" bindtap="onAddUser">新增用户</button>
+  </view>
+
+  <view wx:if="{{userList.length === 0}}" class="empty-state">
+    <text>暂无保存的用户</text>
+    <text class="text-secondary text-small mt-sm">点击上方按钮添加用户</text>
+  </view>
+
+  <view wx:else class="user-list">
+    <view wx:for="{{userList}}" wx:key="id" class="user-card card">
+      <view class="user-info">
+        <view class="user-name">{{item.name}}</view>
+        <view class="user-detail text-secondary text-small">
+          {{item.gender === 'male' ? '男' : '女'}} | 
+          {{item.dateType === 'solar' ? '公历' : '农历'}} 
+          {{item.birthYear}}-{{item.birthMonth}}-{{item.birthDay}} 
+          {{item.birthHour}}:{{item.birthMinute}}
+        </view>
+      </view>
+      
+      <view class="user-actions">
+        <button class="btn-text" bindtap="onQueryUser" data-userid="{{item.id}}">查询</button>
+        <button class="btn-text" bindtap="onEditUser" data-userid="{{item.id}}">编辑</button>
+        <button class="btn-text text-error" bindtap="onDeleteUser" data-userid="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

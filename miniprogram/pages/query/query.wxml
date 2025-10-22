@@ -1,0 +1,72 @@
+<!--pages/query/query.wxml-->
+<view class="query-page">
+  <!-- 输入区域 -->
+  <view class="input-section card">
+    <view class="title-2 mb-md">用户信息输入</view>
+    
+    <!-- 输入模式选择 -->
+    <radio-group bindchange="onInputModeChange">
+      <label><radio value="temp" checked="{{inputMode === 'temp'}}"/> 临时输入</label>
+      <label><radio value="saved" checked="{{inputMode === 'saved'}}"/> 已保存用户</label>
+    </radio-group>
+
+    <!-- 已保存用户选择 -->
+    <picker wx:if="{{inputMode === 'saved'}}" range="{{userList}}" range-key="name" bindchange="onUserSelect">
+      <view class="picker">选择用户: {{formData.name || '请选择'}}</view>
+    </picker>
+
+    <!-- 表单 -->
+    <view class="form">
+      <input class="input-box mt-md" placeholder="姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name"/>
+      
+      <radio-group class="mt-md" bindchange="onInputChange" data-field="gender">
+        <label><radio value="male" checked="{{formData.gender === 'male'}}"/> 男</label>
+        <label><radio value="female" checked="{{formData.gender === 'female'}}"/> 女</label>
+      </radio-group>
+
+      <radio-group class="mt-md" bindchange="onInputChange" data-field="dateType">
+        <label><radio value="solar" checked="{{formData.dateType === 'solar'}}"/> 公历</label>
+        <label><radio value="lunar" checked="{{formData.dateType === 'lunar'}}"/> 农历</label>
+      </radio-group>
+
+      <view class="mt-md">出生日期: {{formData.birthYear}}-{{formData.birthMonth}}-{{formData.birthDay}}</view>
+      <view class="mt-sm">出生时间: {{formData.birthHour}}:{{formData.birthMinute}}</view>
+    </view>
+
+    <button class="btn-primary mt-lg" bindtap="onQuery" loading="{{isCalculating}}">查询</button>
+    <button class="btn-secondary mt-sm" bindtap="onSaveUser" wx:if="{{inputMode === 'temp'}}">保存用户</button>
+  </view>
+
+  <!-- 结果区域 -->
+  <view wx:if="{{baziResult}}" class="result-section card mt-md">
+    <view class="title-2 mb-md">排盘结果</view>
+    
+    <view class="bazi-pillars">
+      <view class="pillar">
+        <view class="pillar-label">年柱</view>
+        <view class="pillar-value">{{baziResult.yearPillar.heavenlyStem}}{{baziResult.yearPillar.earthlyBranch}}</view>
+      </view>
+      <view class="pillar">
+        <view class="pillar-label">月柱</view>
+        <view class="pillar-value">{{baziResult.monthPillar.heavenlyStem}}{{baziResult.monthPillar.earthlyBranch}}</view>
+      </view>
+      <view class="pillar">
+        <view class="pillar-label">日柱</view>
+        <view class="pillar-value">{{baziResult.dayPillar.heavenlyStem}}{{baziResult.dayPillar.earthlyBranch}}</view>
+      </view>
+      <view class="pillar">
+        <view class="pillar-label">时柱</view>
+        <view class="pillar-value">{{baziResult.hourPillar.heavenlyStem}}{{baziResult.hourPillar.earthlyBranch}}</view>
+      </view>
+    </view>
+
+    <view class="wuxing-section mt-lg">
+      <view class="title-2 mb-md">五行统计</view>
+      <view>金: {{baziResult.wuxing.metal}}</view>
+      <view>木: {{baziResult.wuxing.wood}}</view>
+      <view>水: {{baziResult.wuxing.water}}</view>
+      <view>火: {{baziResult.wuxing.fire}}</view>
+      <view>土: {{baziResult.wuxing.earth}}</view>
+    </view>
+  </view>
+</view>

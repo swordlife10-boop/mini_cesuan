@@ -1,0 +1,42 @@
+<!--pages/user-edit/user-edit.wxml-->
+<view class="user-edit-page">
+  <view class="card">
+    <view class="title-2 mb-lg">{{mode === 'add' ? '新增用户' : '编辑用户'}}</view>
+
+    <view class="form-item">
+      <view class="form-label">姓名</view>
+      <input class="input-box" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name"/>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">性别</view>
+      <radio-group bindchange="onInputChange" data-field="gender">
+        <label class="radio-label"><radio value="male" checked="{{formData.gender === 'male'}}"/> 男</label>
+        <label class="radio-label"><radio value="female" checked="{{formData.gender === 'female'}}"/> 女</label>
+      </radio-group>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">日期类型</view>
+      <radio-group bindchange="onInputChange" data-field="dateType">
+        <label class="radio-label"><radio value="solar" checked="{{formData.dateType === 'solar'}}"/> 公历</label>
+        <label class="radio-label"><radio value="lunar" checked="{{formData.dateType === 'lunar'}}"/> 农历</label>
+      </radio-group>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">出生日期</view>
+      <view class="date-display">{{formData.birthYear}}-{{formData.birthMonth}}-{{formData.birthDay}}</view>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">出生时间</view>
+      <view class="time-display">{{formData.birthHour}}:{{formData.birthMinute}}</view>
+    </view>
+
+    <view class="button-group mt-xl">
+      <button class="btn-primary" bindtap="onSave">保存</button>
+      <button class="btn-secondary mt-sm" bindtap="onCancel">取消</button>
+    </view>
+  </view>
+</view>

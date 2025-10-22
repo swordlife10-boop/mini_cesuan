@@ -1,0 +1,42 @@
+/* pages/query/query.wxss */
+.query-page {
+  padding-bottom: 40rpx;
+}
+
+.input-section {
+  margin-top: 20rpx;
+}
+
+.picker {
+  padding: 20rpx;
+  background-color: #F7F8FA;
+  border-radius: 8rpx;
+  margin-top: 16rpx;
+}
+
+.bazi-pillars {
+  display: flex;
+  justify-content: space-around;
+  padding: 32rpx 0;
+}
+
+.pillar {
+  text-align: center;
+}
+
+.pillar-label {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.pillar-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #FF6B9D;
+}
+
+.wuxing-section view {
+  padding: 8rpx 0;
+  font-size: 28rpx;
+}

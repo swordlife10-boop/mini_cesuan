@@ -1,0 +1,32 @@
+/* pages/user-edit/user-edit.wxss */
+.user-edit-page {
+  padding: 20rpx;
+}
+
+.form-item {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.radio-label {
+  margin-right: 32rpx;
+  font-size: 28rpx;
+}
+
+.date-display,
+.time-display {
+  padding: 20rpx;
+  background-color: #F7F8FA;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.button-group {
+  margin-top: 48rpx;
+}
