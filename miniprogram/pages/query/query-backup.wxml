@@ -1,0 +1,19 @@
+<!--pages/query/query.wxml - 简化测试版本-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;">
+    <view class="navbar-content">
+      <text class="navbar-title">行运测算</text>
+    </view>
+  </view>
+  
+  <!-- 中间展示区（白色背景） -->
+  <view class="content-area" style="margin-top: {{navBarHeight}}px;">
+    <view style="padding: 40rpx;">
+      <text style="font-size: 32rpx; color: #333;">测试内容</text>
+      <text style="display: block; margin-top: 20rpx; color: #666;">statusBarHeight: {{statusBarHeight}}</text>
+      <text style="display: block; margin-top: 20rpx; color: #666;">navBarHeight: {{navBarHeight}}</text>
+      <text style="display: block; margin-top: 20rpx; color: #666;">currentDateTime: {{currentDateTime}}</text>
+    </view>
+  </view>
+</view>

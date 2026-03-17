@@ -1,32 +1,186 @@
 /* pages/user-edit/user-edit.wxss */
-.user-edit-page {
-  padding: 20rpx;
+.container {
+  min-height: 100vh;
+  background-color: #F5F7FA;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 自定义导航栏 */
+.custom-navbar {
+  background: linear-gradient(180deg, #4A90E2 0%, #FFFFFF 100%);
+  padding-top: env(safe-area-inset-top);
+  flex-shrink: 0;
+}
+
+.navbar-content {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20rpx;
+}
+
+.back-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.navbar-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.placeholder {
+  width: 60rpx;
+}
+
+.content-area {
+  flex: 1;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .form-item {
-  margin-bottom: 32rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  width: 100%;
+  background-color: #FFFFFF;
+  padding: 24rpx 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
 }
 
-.form-label {
-  font-size: 28rpx;
-  color: #333333;
-  margin-bottom: 16rpx;
+.label {
+  font-size: 30rpx;
+  color: #333;
   font-weight: 500;
+  min-width: 160rpx;
+  flex-shrink: 0;
 }
 
-.radio-label {
-  margin-right: 32rpx;
+.input {
+  flex: 1;
+  border: none;
+  padding: 16rpx 20rpx;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  background-color: #F5F7FA;
+  color: #333;
+}
+
+.radio-group {
+  flex: 1;
+  display: flex;
+  gap: 40rpx;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  color: #333;
+  gap: 12rpx;
+}
+
+.gender-icon {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 28rpx;
+  font-weight: bold;
+  line-height: 1;
 }
 
-.date-display,
-.time-display {
-  padding: 20rpx;
-  background-color: #F7F8FA;
+.male-icon {
+  background-color: #E3F2FD;
+  color: #4A90E2;
+}
+
+.female-icon {
+  background-color: #FCE4EC;
+  color: #E91E63;
+}
+
+/* 时间选择器 */
+.datetime-picker {
+  flex: 1;
+}
+
+.picker-display {
+  padding: 16rpx 20rpx;
   border-radius: 8rpx;
   font-size: 28rpx;
+  background-color: #F5F7FA;
+  color: #333;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.button-group {
-  margin-top: 48rpx;
+/* 底部按钮区 */
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background-color: #FFFFFF;
+  border-top: 1rpx solid #F0F0F0;
+  display: flex;
+  gap: 20rpx;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.btn-save,
+.btn-delete,
+.btn-cancel {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #4A90E2 0%, #6BA3E8 100%);
+  color: white;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 226, 0.4);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 100%);
+  color: white;
+  box-shadow: 0 4rpx 16rpx rgba(255, 107, 107, 0.4);
+}
+
+.btn-cancel {
+  background-color: #F5F7FA;
+  color: #666;
+  border: 1rpx solid #E0E0E0;
 }

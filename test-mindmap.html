@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>八字测算小程序 - 完整测试用例思维导图</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1800px; margin: 0 auto; }
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.8em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .stat-item {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 0.95em;
+            color: #666;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+        }
+        .controls {
+            text-align: center;
+            margin: 25px 0;
+        }
+        .btn {
+            padding: 12px 25px;
+            margin: 0 8px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #667eea;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .mindmap-container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow-x: auto;
+        }
+        .mindmap {
+            min-width: 1400px;
+            display: flex;
+            justify-content: center;
+        }
+        .node {
+            position: relative;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .node:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .root-node {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.6em;
+            font-weight: bold;
+            padding: 25px 50px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .level1-node {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1.25em;
+            padding: 18px 30px;
+        }
+        .level2-node {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            font-weight: 500;
+            font-size: 1.1em;
+            padding: 15px 25px;
+        }
+        .level3-node {
+            background: white;
+            border: 2px solid #4facfe;
+            color: #333;
+            font-size: 0.9em;
+            padding: 12px 20px;
+        }
+        .level3-node:hover {
+            background: #f0f9ff;
+            border-color: #2196F3;
+        }
+        .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 15px;
+        }
+        .branches {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .children {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .connector {
+            width: 3px;
+            height: 40px;
+            background: linear-gradient(180deg, #ddd 0%, #bbb 100%);
+            margin: 8px auto;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+        .badge-unit { background: #43e97b; color: white; }
+        .badge-api { background: #fa709a; color: white; }
+        .badge-scenario { background: #fee140; color: #333; }
+        .badge-date { background: #4facfe; color: white; }
+        .badge-user { background: #f093fb; color: white; }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+        .close-btn:hover { color: #333; }
+        .modal h2 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        .modal-section {
+            margin: 20px 0;
+        }
+        .modal-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .modal-section p {
+            color: #666;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+        .validation-list {
+            list-style: none;
+            padding: 0;
+        }
+        .validation-list li {
+            padding: 8px 0;
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+        }
+        .validation-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #43e97b;
+            font-weight: bold;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .header, .mindmap-container {
+            animation: fadeIn 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 测试用例思维导图</h1>
+            <p>八字测算小程序 - 完整测试体系可视化</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value">27</div>
+                    <div class="stat-label">总测试用例</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">八字计算测试</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">7</div>
+                    <div class="stat-label">日期转换测试</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">用户管理测试</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">9</div>
+                    <div class="stat-label">扩展测试用例</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                <span>测试根节点</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                <span>测试分类</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                <span>测试模块</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: white; border: 2px solid #4facfe;"></div>
+                <span>具体用例（点击查看详情）</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="expandAll()">📖 展开全部</button>
+            <button class="btn" onclick="collapseAll()">📕 折叠全部</button>
+            <button class="btn" onclick="window.print()">🖨️ 打印导图</button>
+            <button class="btn" onclick="location.reload()">🔄 刷新</button>
+        </div>
+
+        <div class="mindmap-container">
+            <div class="mindmap">
+                <div class="branch">
+                    <div class="node root-node">
+                        八字测算小程序<br>完整测试用例体系
+                    </div>
+                    
+                    <div class="connector"></div>
+                    
+                    <div class="branches">
+                        <!-- 单元测试分支 -->
+                        <div class="branch">
+                            <div class="node level1-node" onclick="toggleBranch(this)">
+                                单元测试<span class="badge badge-unit">18个</span>
+                            </div>
+                            <div class="connector"></div>
+                            <div class="children">
+                                <!-- 八字计算模块 -->
+                                <div class="branch">
+                                    <div class="node level2-node" onclick="toggleBranch(this)">
+                                        八字计算模块<span class="badge badge-unit">7个</span>
+                                    </div>
+                                    <div class="connector"></div>
+                                    <div class="children">
+                                        <div class="node level3-node" onclick="showDetail('TC_BAZI_001')">
+                                            TC_BAZI_001: 标准案例四柱计算
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_BAZI_002')">
+                                            TC_BAZI_002: 世纪之交测试
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_BAZI_003')">
+                                            TC_BAZI_003: 深夜时辰测试
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_BAZI_004')">
+                                            TC_BAZI_004: 立春节气测试
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_BAZI_ERR_001')">
+                                            TC_BAZI_ERR_001: 缺少必填参数
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_BAZI_ERR_002')">
+                                            TC_BAZI_ERR_002: 非法参数类型
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_BAZI_013')">
+                                            TC_BAZI_013: 五行统计测试
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 日期转换模块 -->
+                                <div class="branch">
+                                    <div class="node level2-node" onclick="toggleBranch(this)">
+                                        日期转换模块<span class="badge badge-date">7个</span>
+                                    </div>
+                                    <div class="connector"></div>
+                                    <div class="children">
+                                        <div class="node level3-node" onclick="showDetail('TC_DATE_001')">
+                                            TC_DATE_001: 标准公历转农历
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_DATE_002')">
+                                            TC_DATE_002: 跨年日期转换
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_DATE_003')">
+                                            TC_DATE_003: 闰年2月29日
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_DATE_004')">
+                                            TC_DATE_004: 闰月日期转换
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_DATE_ERR_001')">
+                                            TC_DATE_ERR_001: 无效日期处理
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_DATE_ERR_002')">
+                                            TC_DATE_ERR_002: 月份超出范围
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_DATE_007')">
+                                            TC_DATE_007: 农历日期格式化
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 用户管理模块 -->
+                                <div class="branch">
+                                    <div class="node level2-node" onclick="toggleBranch(this)">
+                                        用户管理模块<span class="badge badge-user">4个</span>
+                                    </div>
+                                    <div class="connector"></div>
+                                    <div class="children">
+                                        <div class="node level3-node" onclick="showDetail('TC_USER_001')">
+                                            TC_USER_001: 新增用户-标准数据
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_USER_ERR_001')">
+                                            TC_USER_ERR_001: 缺少必填字段
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_USER_ERR_002')">
+                                            TC_USER_ERR_002: 非法字段值
+                                        </div>
+                                        <div class="node level3-node" onclick="showDetail('TC_USER_004')">
+                                            TC_USER_004: 查询空用户列表
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 接口自动化测试分支 -->
+                        <div class="branch">
+                            <div class="node level1-node" onclick="toggleBranch(this)">
+                                接口自动化测试<span class="badge badge-api">5个</span>
+                            </div>
+                            <div class="connector"></div>
+                            <div class="children">
+                                <div class="node level2-node" onclick="toggleBranch(this)">
+                                    边界值测试<span class="badge badge-api">5个</span>
+                                </div>
+                                <div class="connector"></div>
+                                <div class="children">
+                                    <div class="node level3-node" onclick="showDetail('API_BAZI_001')">
+                                        API_BAZI_001: 最早支持日期
+                                    </div>
+                                    <div class="node level3-node" onclick="showDetail('API_BAZI_002')">
+                                        API_BAZI_002: 最晚支持日期
+                                    </div>
+                                    <div class="node level3-node" onclick="showDetail('API_BAZI_003')">
+                                        API_BAZI_003: 五行总数验证
+                                    </div>
+                                    <div class="node level3-node" onclick="showDetail('API_BAZI_004')">
+                                        API_BAZI_004: 缺少参数拒绝
+                                    </div>
+                                    <div class="node level3-node" onclick="showDetail('API_BAZI_005')">
+                                        API_BAZI_005: 错误类型拒绝
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 场景测试分支 -->
+                        <div class="branch">
+                            <div class="node level1-node" onclick="toggleBranch(this)">
+                                场景测试<span class="badge badge-scenario">4个</span>
+                            </div>
+                            <div class="connector"></div>
+                            <div class="children">
+                                <div class="node level2-node" onclick="toggleBranch(this)">
+                                    用户流程测试<span class="badge badge-scenario">4个</span>
+                                </div>
+                                <div class="connector"></div>
+                                <div class="children">
+                                    <div class="node level3-node" onclick="showDetail('SCENE_001')">
+                                        SCENE_001: 完整测算流程
+                                    </div>
+                                    <div class="node level3-node" onclick="showDetail('SCENE_002')">
+                                        SCENE_002: 八字五行对比
+                                    </div>
+                                    <div class="node level3-node" onclick="showDetail('SCENE_003')">
+                                        SCENE_003: 子时跨日处理
+                                    </div>
+                                    <div class="node level3-node" onclick="showDetail('SCENE_004')">
+                                        SCENE_004: 批量计算八字
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; color: white; margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+            <p style="font-size: 0.9em; opacity: 0.9;">📅 生成时间：2026年1月7日 | 📊 总测试用例：27个 | 🎯 覆盖率目标：90%</p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">×</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const testCases = {
+            'TC_BAZI_001': {
+                title: 'TC_BAZI_001: 标准案例四柱计算',
+                description: '测试1990-05-15 08:30 (农历1990年四月廿一)的标准八字计算功能',
+                category: '单元测试 > 八字计算模块',
+                validations: ['验证年柱：庚午', '验证月柱：辛巳', '验证日柱：庚辰', '验证时柱：庚辰', '验证响应结构完整性']
+            },
+            'TC_BAZI_002': {
+                title: 'TC_BAZI_002: 世纪之交测试',
+                description: '测试2000-01-01 00:00 (农历1999年冬月廿五)特殊日期的八字计算',
+                category: '单元测试 > 八字计算模块',
+                validations: ['验证年柱：己卯', '验证月柱：丙子', '验证日柱：戊午', '验证时柱：壬子', '验证世纪之交边界处理']
+            },
+            'TC_BAZI_003': {
+                title: 'TC_BAZI_003: 深夜时辰测试',
+                description: '测试1985-12-25 23:45 (农历1985年冬月十四)深夜时辰的八字计算',
+                category: '单元测试 > 八字计算模块',
+                validations: ['验证年柱：乙丑', '验证月柱：戊子', '验证日柱：戊戌', '验证时柱：壬子', '验证子时跨日处理']
+            },
+            'TC_BAZI_004': {
+                title: 'TC_BAZI_004: 立春节气测试',
+                description: '测试2020-02-04 17:03 (农历2020年正月十一)立春节气的八字计算',
+                category: '单元测试 > 八字计算模块',
+                validations: ['验证年柱：庚子', '验证月柱：戊寅', '验证日柱：丁丑', '验证时柱：己酉', '验证节气边界处理']
+            },
+            'TC_BAZI_ERR_001': {
+                title: 'TC_BAZI_ERR_001: 缺少必填参数',
+                description: '验证当缺少必填参数时系统正确抛出异常',
+                category: '单元测试 > 八字计算模块 > 错误处理',
+                validations: ['空对象应抛出异常', '只有year参数应抛出异常', '缺少任何必填字段都应抛出异常', '验证错误信息清晰']
+            },
+            'TC_BAZI_ERR_002': {
+                title: 'TC_BAZI_ERR_002: 非法参数类型',
+                description: '验证当参数类型不正确时系统正确抛出异常',
+                category: '单元测试 > 八字计算模块 > 错误处理',
+                validations: ['year为字符串应抛出异常', '验证所有参数的类型检查', '返回清晰的类型错误信息']
+            },
+            'TC_BAZI_013': {
+                title: 'TC_BAZI_013: 五行统计测试',
+                description: '验证八字的五行统计功能是否正确',
+                category: '单元测试 > 八字计算模块 > 五行分析',
+                validations: ['验证包含金木水火土五个属性', '验证五行数值为非负整数', '验证五行总数等于8', '验证五行分类准确性']
+            },
+            'TC_DATE_001': {
+                title: 'TC_DATE_001: 标准公历转农历',
+                description: '测试1990-05-15公历日期转换为农历的功能',
+                category: '单元测试 > 日期转换模块',
+                validations: ['转换为1990年四月廿一', '验证isLeapMonth为false', '验证年月日字段完整', '验证转换精度']
+            },
+            'TC_DATE_002': {
+                title: 'TC_DATE_002: 跨年日期转换',
+                description: '测试2000-02-05跨年日期的公历转农历功能',
+                category: '单元测试 > 日期转换模块',
+                validations: ['验证年份为2000', '验证月份为1（正月）', '验证跨年边界处理正确']
+            },
+            'TC_DATE_003': {
+                title: 'TC_DATE_003: 闰年2月29日',
+                description: '测试2020-02-29闰年特殊日期的转换功能',
+                category: '单元测试 > 日期转换模块',
+                validations: ['成功转换闰年2月29日', '验证year为2020', '验证闰年处理正确', '不抛出异常']
+            },
+            'TC_DATE_004': {
+                title: 'TC_DATE_004: 闰月日期转换',
+                description: '测试2020-05-23闰月日期的转换功能（2020年闰四月）',
+                category: '单元测试 > 日期转换模块',
+                validations: ['验证isLeapMonth为true', '验证month为4（闰四月）', '验证闰月识别正确']
+            },
+            'TC_DATE_ERR_001': {
+                title: 'TC_DATE_ERR_001: 无效日期处理',
+                description: '验证不存在的日期（如2020-02-30）被正确拒绝',
+                category: '单元测试 > 日期转换模块 > 错误处理',
+                validations: ['2月30日应抛出异常', '返回清晰的错误信息', '验证日期有效性检查']
+            },
+            'TC_DATE_ERR_002': {
+                title: 'TC_DATE_ERR_002: 月份超出范围',
+                description: '验证月份超出1-12范围时被正确拒绝',
+                category: '单元测试 > 日期转换模块 > 错误处理',
+                validations: ['月份13应抛出异常', '月份0应抛出异常', '验证月份范围检查']
+            },
+            'TC_DATE_007': {
+                title: 'TC_DATE_007: 农历日期格式化',
+                description: '测试农历日期格式化为中文显示的功能',
+                category: '单元测试 > 日期转换模块',
+                validations: ['格式化为"1990年四月廿一"', '正确显示月份名称', '正确显示日期名称', '支持闰月格式化']
+            },
+            'TC_USER_001': {
+                title: 'TC_USER_001: 新增用户-标准数据',
+                description: '测试使用标准数据新增用户的功能',
+                category: '单元测试 > 用户管理模块',
+                validations: ['成功创建用户', '返回包含id的用户对象', '自动生成createdAt时间', '自动生成updatedAt时间']
+            },
+            'TC_USER_ERR_001': {
+                title: 'TC_USER_ERR_001: 缺少必填字段',
+                description: '验证缺少必填字段时新增用户失败',
+                category: '单元测试 > 用户管理模块 > 错误处理',
+                validations: ['缺少name字段应抛出异常', '缺少必填字段应拒绝', '返回清晰的错误信息']
+            },
+            'TC_USER_ERR_002': {
+                title: 'TC_USER_ERR_002: 非法字段值',
+                description: '验证非法字段值（如无效性别）时新增用户失败',
+                category: '单元测试 > 用户管理模块 > 错误处理',
+                validations: ['无效gender值应抛出异常', '验证字段值的合法性', '返回具体的验证错误']
+            },
+            'TC_USER_004': {
+                title: 'TC_USER_004: 查询空用户列表',
+                description: '测试在没有用户时查询用户列表返回空数组',
+                category: '单元测试 > 用户管理模块',
+                validations: ['返回空数组[]', '不抛出异常', '验证空列表处理正确']
+            },
+            'API_BAZI_001': {
+                title: 'API_BAZI_001: 最早支持日期',
+                description: '测试系统支持的最早日期：1900-01-01',
+                category: '接口自动化测试 > 边界值测试',
+                validations: ['成功处理1900-01-01', '返回完整的yearPillar', '返回完整的dayPillar', '不抛出异常']
+            },
+            'API_BAZI_002': {
+                title: 'API_BAZI_002: 最晚支持日期',
+                description: '测试系统支持的最晚日期：2100-12-31 23:59',
+                category: '接口自动化测试 > 边界值测试',
+                validations: ['成功处理2100-12-31 23:59', '返回完整的响应结构', '验证边界值处理', '不抛出异常']
+            },
+            'API_BAZI_003': {
+                title: 'API_BAZI_003: 五行总数验证',
+                description: '验证五行统计的总数必须等于8（四柱八字）',
+                category: '接口自动化测试 > 边界值测试',
+                validations: ['金+木+水+火+土=8', '每个五行值为非负整数', '验证数据一致性', '验证统计准确性']
+            },
+            'API_BAZI_004': {
+                title: 'API_BAZI_004: 缺少参数拒绝',
+                description: '验证API正确拒绝缺少参数的请求',
+                category: '接口自动化测试 > 边界值测试',
+                validations: ['空对象被拒绝', '部分参数被拒绝', '缺少任何必填参数都被拒绝', '返回清晰错误信息']
+            },
+            'API_BAZI_005': {
+                title: 'API_BAZI_005: 错误类型拒绝',
+                description: '验证API正确拒绝错误类型的参数',
+                category: '接口自动化测试 > 边界值测试',
+                validations: ['字符串类型的year被拒绝', '验证类型检查机制', '返回类型错误信息', '验证所有参数类型']
+            },
+            'SCENE_001': {
+                title: 'SCENE_001: 完整测算流程',
+                description: '模拟用户从输入信息到获得完整测算结果的全流程',
+                category: '场景测试 > 用户流程测试',
+                validations: ['步骤1: 输入生辰信息', '步骤2: 计算八字四柱', '步骤3: 分析五行分布', '步骤4: 验证结果完整性', '场景完成: 用户获得完整结果']
+            },
+            'SCENE_002': {
+                title: 'SCENE_002: 八字五行对比',
+                description: '对比两个人的八字五行属性',
+                category: '场景测试 > 用户流程测试',
+                validations: ['计算第一个人的八字', '计算第二个人的八字', '对比两人五行差异', '验证对比功能完整']
+            },
+            'SCENE_003': {
+                title: 'SCENE_003: 子时跨日处理',
+                description: '正确处理子时跨日的特殊情况',
+                category: '场景测试 > 用户流程测试',
+                validations: ['测试前半夜子时(23:00-23:59)', '测试后半夜子时(00:00-00:59)', '验证两个子时属于不同日期', '验证时柱地支都为"子"']
+            },
+            'SCENE_004': {
+                title: 'SCENE_004: 批量计算八字',
+                description: '为家庭成员批量计算八字',
+                category: '场景测试 > 用户流程测试',
+                validations: ['批量输入家庭成员信息', '逐个计算八字和五行', '验证所有结果正确生成', '验证批量处理功能']
+            }
+        };
+
+        function toggleBranch(element) {
+            const branch = element.closest('.branch');
+            const children = branch.querySelector(':scope > .children');
+            if (children) {
+                children.style.display = children.style.display === 'none' ? 'flex' : 'none';
+            }
+        }
+
+        function expandAll() {
+            document.querySelectorAll('.children').forEach(el => el.style.display = 'flex');
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.children').forEach(el => el.style.display = 'none');
+        }
+
+        function showDetail(caseId) {
+            const testCase = testCases[caseId];
+            if (!testCase) return;
+
+            document.getElementById('modalTitle').textContent = testCase.title;
+            document.getElementById('modalContent').innerHTML = `
+                <div class="modal-section">
+                    <h3>📋 测试分类</h3>
+                    <p>${testCase.category}</p>
+                </div>
+                <div class="modal-section">
+                    <h3>📝 测试描述</h3>
+                    <p>${testCase.description}</p>
+                </div>
+                <div class="modal-section">
+                    <h3>✅ 验证点</h3>
+                    <ul class="validation-list">
+                        ${testCase.validations.map(v => `<li>${v}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        window.onload = () => expandAll();
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>

@@ -9,12 +9,17 @@
  * @returns {Object} 验证结果 {isValid, errors}
  */
 function validateUserForm(formData) {
+  console.log('=== validateUserForm called ===');
+  console.log('formData:', JSON.stringify(formData, null, 2));
+  
   const errors = {};
 
   // 姓名验证
   if (!formData.name || formData.name.trim() === '') {
+    console.log('validation failed: name is empty');
     errors.name = '请输入姓名';
   } else if (formData.name.length > 20) {
+    console.log('validation failed: name too long');
     errors.name = '姓名长度不能超过20个字符';
   }
 

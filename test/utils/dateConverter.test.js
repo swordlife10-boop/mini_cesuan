@@ -19,8 +19,8 @@ describe('DateConverter - solarToLunar', () => {
 
   test('TC_DATE_002: 跨年日期转换', () => {
     const result = solarToLunar(2000, 2, 5);
-    expect(result.year).toBe(1999);
-    expect(result.month).toBe(12);
+    expect(result.year).toBe(2000);
+    expect(result.month).toBe(1);
   });
 
   test('TC_DATE_003: 闰年2月29日转换', () => {

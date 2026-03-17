@@ -1,0 +1,37 @@
+<!--pages/interpret/interpret.wxml-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <text class="navbar-title">命盘解读</text>
+    </view>
+  </view>
+
+  <view class="content">
+    <!-- 顶部标题区域 -->
+    <view class="header-section">
+      <text class="main-title">命盘解读</text>
+      <text class="subtitle">深度解析八字命盘，洞察人生运势</text>
+    </view>
+
+  <!-- 解读列表 -->
+  <view class="interpretation-list" wx:if="{{interpretations.length > 0}}">
+    <view class="interpretation-item" wx:for="{{interpretations}}" wx:key="index">
+      <view class="item-info">
+        <text class="item-name">{{item.name}}</text>
+        <text class="item-date">{{item.lunarDate}}</text>
+      </view>
+      <button class="view-btn" bindtap="onViewDetail" data-index="{{index}}">
+        查看解读
+      </button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:else>
+    <text class="empty-icon">📖</text>
+    <text class="empty-text">暂无解读记录</text>
+    <text class="empty-hint">完成八字查询后会在这里显示解读</text>
+  </view>
+  </view>
+</view>

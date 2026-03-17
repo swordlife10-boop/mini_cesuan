@@ -4,7 +4,10 @@
   "description": "微信小程序-个人运势测算",
   "main": "miniprogram/app.js",
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "test:coverage:html": "jest --coverage --coverageReporters=html",
+    "show:coverage": "open coverage/index.html"
   },
   "keywords": [
     "miniprogram",
@@ -14,6 +17,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "js-calendar-converter": "^0.0.7",
     "lunar-javascript": "^1.6.12"
   },
   "devDependencies": {

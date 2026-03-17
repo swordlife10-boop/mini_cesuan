@@ -1,42 +1,76 @@
 <!--pages/user-edit/user-edit.wxml-->
-<view class="user-edit-page">
-  <view class="card">
-    <view class="title-2 mb-lg">{{mode === 'add' ? '新增用户' : '编辑用户'}}</view>
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <view class="back-btn" bindtap="onCancel">‹</view>
+      <text class="navbar-title">{{mode === 'edit' ? '编辑用户' : '添加用户'}}</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
 
+  <view class="content-area">
+    <!-- 1. 姓名 -->
     <view class="form-item">
-      <view class="form-label">姓名</view>
-      <input class="input-box" placeholder="请输入姓名" value="{{formData.name}}" bindinput="onInputChange" data-field="name"/>
+      <text class="label">姓名</text>
+      <input 
+        class="input" 
+        value="{{formData.name}}" 
+        bindinput="onNameInput" 
+        placeholder="请输入姓名" 
+      />
     </view>
 
+    <!-- 2. 性别 -->
     <view class="form-item">
-      <view class="form-label">性别</view>
-      <radio-group bindchange="onInputChange" data-field="gender">
-        <label class="radio-label"><radio value="male" checked="{{formData.gender === 'male'}}"/> 男</label>
-        <label class="radio-label"><radio value="female" checked="{{formData.gender === 'female'}}"/> 女</label>
+      <text class="label">性别</text>
+      <radio-group class="radio-group" bindchange="onGenderChange">
+        <label class="radio">
+          <radio value="male" checked="{{formData.gender === 'male'}}" />
+          <view class="gender-icon male-icon">♂</view>
+        </label>
+        <label class="radio">
+          <radio value="female" checked="{{formData.gender === 'female'}}" />
+          <view class="gender-icon female-icon">♀</view>
+        </label>
       </radio-group>
     </view>
 
+    <!-- 3. 日期类型 -->
     <view class="form-item">
-      <view class="form-label">日期类型</view>
-      <radio-group bindchange="onInputChange" data-field="dateType">
-        <label class="radio-label"><radio value="solar" checked="{{formData.dateType === 'solar'}}"/> 公历</label>
-        <label class="radio-label"><radio value="lunar" checked="{{formData.dateType === 'lunar'}}"/> 农历</label>
+      <text class="label">日期类型</text>
+      <radio-group class="radio-group" bindchange="onDateTypeChange">
+        <label class="radio">
+          <radio value="lunar" checked="{{formData.dateType === 'lunar'}}" />农历
+        </label>
+        <label class="radio">
+          <radio value="solar" checked="{{formData.dateType === 'solar'}}" />阳历
+        </label>
       </radio-group>
     </view>
 
+    <!-- 4. 出生日期 -->
     <view class="form-item">
-      <view class="form-label">出生日期</view>
-      <view class="date-display">{{formData.birthYear}}-{{formData.birthMonth}}-{{formData.birthDay}}</view>
+      <text class="label">出生日期</text>
+      <picker 
+        class="datetime-picker" 
+        mode="multiSelector" 
+        bindchange="onDateTimeChange"
+        bindcolumnchange="onDateTimeColumnChange"
+        value="{{dateTimeIndex}}"
+        range="{{dateTimeRange}}"
+      >
+        <view class="picker-display">
+          {{formData.birthYear}}年{{formData.birthMonth}}月{{formData.birthDay}}日 {{formData.birthHour}}时{{formData.birthMinute}}分
+        </view>
+      </picker>
     </view>
+  </view>
 
-    <view class="form-item">
-      <view class="form-label">出生时间</view>
-      <view class="time-display">{{formData.birthHour}}:{{formData.birthMinute}}</view>
-    </view>
-
-    <view class="button-group mt-xl">
-      <button class="btn-primary" bindtap="onSave">保存</button>
-      <button class="btn-secondary mt-sm" bindtap="onCancel">取消</button>
-    </view>
+  <!-- 底部按钮：保存、删除和取消 -->
+  <view class="bottom-actions">
+    <button class="btn-save" bindtap="onSave">保存</button>
+    <button class="btn-delete" wx:if="{{mode === 'edit'}}" bindtap="onDelete">删除</button>
+    <button class="btn-cancel" bindtap="onCancel">取消</button>
   </view>
 </view>

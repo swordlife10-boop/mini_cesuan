@@ -1,30 +1,121 @@
 <!--pages/profile/profile.wxml-->
-<view class="profile-page">
-  <view class="header">
-    <button class="btn-primary" bindtap="onAddUser">新增用户</button>
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <text class="navbar-title">个人中心</text>
+    </view>
   </view>
 
-  <view wx:if="{{userList.length === 0}}" class="empty-state">
-    <text>暂无保存的用户</text>
-    <text class="text-secondary text-small mt-sm">点击上方按钮添加用户</text>
-  </view>
+  <view class="content-area">
+    <!-- 1. 顶部个人信息栏 -->
+    <view class="card profile-card" bindtap="onEditProfile">
+      <view class="profile-header">
+        <view class="avatar-section">
+          <view class="avatar-circle">
+            <text class="avatar-emoji" wx:if="{{currentUser}}">{{currentUser.emoji || currentUser.name.substr(0, 1)}}</text>
+            <text class="avatar-emoji" wx:else>👤</text>
+          </view>
+          <view class="edit-badge" wx:if="{{currentUser}}">✏️</view>
+        </view>
+        <view class="profile-info">
+          <text class="profile-name" wx:if="{{currentUser}}">{{currentUser.name}}</text>
+          <text class="profile-name" wx:else>点击登录/注册</text>
+          <text class="profile-detail" wx:if="{{currentUser}}">{{currentUser.gender === 'male' ? '男' : '女'}} · {{currentUser.birthYear}}年</text>
+          <text class="profile-detail" wx:else>完善个人信息，开启测算之旅</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
 
-  <view wx:else class="user-list">
-    <view wx:for="{{userList}}" wx:key="id" class="user-card card">
-      <view class="user-info">
-        <view class="user-name">{{item.name}}</view>
-        <view class="user-detail text-secondary text-small">
-          {{item.gender === 'male' ? '男' : '女'}} | 
-          {{item.dateType === 'solar' ? '公历' : '农历'}} 
-          {{item.birthYear}}-{{item.birthMonth}}-{{item.birthDay}} 
-          {{item.birthHour}}:{{item.birthMinute}}
+    <!-- 2. 中间用户信息栏 - 统计信息 -->
+    <view class="card stats-card">
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{stats.calcCount || 0}}</text>
+          <text class="stat-label">测算次数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.favoriteCount || 0}}</text>
+          <text class="stat-label">收藏内容</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.savedUserCount || 0}}</text>
+          <text class="stat-label">保存用户</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{stats.dayCount || 0}}</text>
+          <text class="stat-label">使用天数</text>
         </view>
       </view>
-      
-      <view class="user-actions">
-        <button class="btn-text" bindtap="onQueryUser" data-userid="{{item.id}}">查询</button>
-        <button class="btn-text" bindtap="onEditUser" data-userid="{{item.id}}">编辑</button>
-        <button class="btn-text text-error" bindtap="onDeleteUser" data-userid="{{item.id}}">删除</button>
+    </view>
+
+    <!-- 3. 广告栏 -->
+    <view class="card ad-card" bindtap="onAdClick">
+      <view class="ad-content">
+        <text class="ad-badge">广告</text>
+        <text class="ad-text">🎁 限时优惠：开通会员享专属解析</text>
+        <text class="ad-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 4. 会员信息栏 - 我的资产 -->
+    <view class="card member-card">
+      <view class="card-title">我的资产</view>
+      <view class="asset-grid">
+        <view class="asset-box" bindtap="onRecharge">
+          <view class="asset-box-top">
+            <view class="asset-box-icon">💰</view>
+            <view class="asset-box-value">{{assets.coins || 0}}</view>
+          </view>
+          <view class="asset-box-name">金钱币</view>
+          <view class="asset-box-btn">充值</view>
+        </view>
+        <view class="asset-box" bindtap="onRewardDetail">
+          <view class="asset-box-top">
+            <view class="asset-box-icon">🎁</view>
+            <view class="asset-box-value">{{assets.rewards || 0}}</view>
+          </view>
+          <view class="asset-box-name">累计打赏</view>
+          <view class="asset-box-btn">明细</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 5. 用户管理 -->
+    <view class="card users-card">
+      <view class="card-title">用户管理</view>
+      <view class="user-grid">
+        <view class="user-grid-item" wx:for="{{userList}}" wx:key="id" bindtap="onSelectUser" data-user-id="{{item.id}}">
+          <text class="user-grid-emoji">{{item.emoji || item.name.substr(0, 1)}}</text>
+          <text class="user-grid-name">{{item.name}}</text>
+        </view>
+        <view class="user-grid-item add-item" bindtap="onAddUser">
+          <text class="add-grid-icon">+</text>
+          <text class="user-grid-name">添加</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 6. 用户反馈信息栏 -->
+    <view class="card feedback-card">
+      <view class="card-title">帮助与反馈</view>
+      <view class="feedback-list">
+        <view class="feedback-item" bindtap="onHelp">
+          <text class="feedback-icon">❓</text>
+          <text class="feedback-text">常见问题</text>
+          <text class="arrow">›</text>
+        </view>
+        <view class="feedback-item" bindtap="onFeedback">
+          <text class="feedback-icon">💬</text>
+          <text class="feedback-text">意见反馈</text>
+          <text class="arrow">›</text>
+        </view>
+        <view class="feedback-item" bindtap="onContact">
+          <text class="feedback-icon">📞</text>
+          <text class="feedback-text">联系客服</text>
+          <text class="arrow">›</text>
+        </view>
       </view>
     </view>
   </view>

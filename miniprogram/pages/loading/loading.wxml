@@ -1,14 +1,9 @@
 <!--pages/loading/loading.wxml-->
-<view class="loading-container">
-  <view class="logo-wrapper">
-    <image class="logo" src="/assets/images/logo.png" mode="aspectFit"></image>
+<view class="container">
+  <view class="logo">
+    <text class="logo-text">个人运势测算</text>
   </view>
-  
-  <view class="app-name">{{appName}}</view>
-  
-  <view class="loading-animation">
-    <view class="loading-dot"></view>
-    <view class="loading-dot"></view>
-    <view class="loading-dot"></view>
+  <view class="loading">
+    <text class="loading-text">加载中...</text>
   </view>
 </view>

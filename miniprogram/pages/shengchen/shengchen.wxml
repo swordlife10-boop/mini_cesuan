@@ -1,0 +1,116 @@
+<!--pages/shengchen/shengchen.wxml-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <view class="back-btn" bindtap="onBack">‹</view>
+      <text class="navbar-title">生辰测算</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
+
+  <view class="content-area">
+    <!-- 用户选择 -->
+    <view class="card user-select-card">
+      <view class="user-select-row">
+        <scroll-view class="user-list-scroll" scroll-x wx:if="{{userList.length > 0}}">
+          <view
+            class="user-item {{selectedUserId === item.id ? 'selected' : ''}}"
+            wx:for="{{userList}}"
+            wx:key="id"
+            data-user-id="{{item.id}}"
+            bindtap="onSelectUser"
+          >
+            <text class="user-item-avatar">{{item.emoji || item.name.substr(0, 1)}}</text>
+            <text class="user-item-name">{{item.name}}</text>
+          </view>
+        </scroll-view>
+        <view class="add-user-btn" bindtap="onAddUser">
+          <text class="add-icon">+</text>
+          <text class="add-text">其他姓名</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 测算按钮和选中者信息 -->
+    <view class="query-section">
+      <button class="query-btn" bindtap="onQuery" loading="{{isCalculating}}">
+        {{isCalculating ? '计算中...' : '生辰测算'}}
+      </button>
+      <view class="selected-user-info" wx:if="{{selectedUserInfo}}">
+        <view class="info-row">
+          <text class="info-label">被测者：</text>
+          <text class="info-value">{{selectedUserInfo.name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">农历生日：</text>
+          <text class="info-value">{{selectedUserInfo.displayLunarDate}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 结果展示 -->
+    <view class="result-card" wx:if="{{baziResult}}">
+      <view class="result-tabs">
+        <view class="result-tab {{activeResultTab === 'bazi' ? 'active' : ''}}" data-tab="bazi" bindtap="onResultTabChange">八字排盘</view>
+        <view class="result-tab {{activeResultTab === 'relation' ? 'active' : ''}}" data-tab="relation" bindtap="onResultTabChange">关系</view>
+        <view class="result-tab {{activeResultTab === 'wuxing' ? 'active' : ''}}" data-tab="wuxing" bindtap="onResultTabChange">五行</view>
+        <view class="result-tab {{activeResultTab === 'liupan' ? 'active' : ''}}" data-tab="liupan" bindtap="onResultTabChange">流盘</view>
+      </view>
+
+      <!-- 八字排盘 -->
+      <view class="result-content" wx:if="{{activeResultTab === 'bazi'}}">
+        <view class="bazi-table">
+          <view class="table-row header-row">
+            <view class="table-cell label-cell"></view>
+            <view class="table-cell">年柱</view>
+            <view class="table-cell">月柱</view>
+            <view class="table-cell">日柱</view>
+            <view class="table-cell">时柱</view>
+          </view>
+          <view class="table-row">
+            <view class="table-cell label-cell">天干</view>
+            <view class="table-cell">{{baziResult.yearPillar.heavenlyStem}}</view>
+            <view class="table-cell">{{baziResult.monthPillar.heavenlyStem}}</view>
+            <view class="table-cell day-master">{{baziResult.dayPillar.heavenlyStem}}</view>
+            <view class="table-cell">{{baziResult.hourPillar.heavenlyStem}}</view>
+          </view>
+          <view class="table-row">
+            <view class="table-cell label-cell">地支</view>
+            <view class="table-cell">{{baziResult.yearPillar.earthlyBranch}}</view>
+            <view class="table-cell">{{baziResult.monthPillar.earthlyBranch}}</view>
+            <view class="table-cell">{{baziResult.dayPillar.earthlyBranch}}</view>
+            <view class="table-cell">{{baziResult.hourPillar.earthlyBranch}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 五行分析 -->
+      <view class="result-content" wx:if="{{activeResultTab === 'wuxing'}}">
+        <view class="wuxing-list">
+          <view class="wuxing-item" wx:for="{{baziResult.wuxingList}}" wx:key="name">
+            <text class="wuxing-name">{{item.name}}</text>
+            <view class="wuxing-bar">
+              <view class="wuxing-fill" style="width: {{item.count * 20}}%; background: {{item.count > 2 ? '#4A90E2' : '#E0E0E0'}}"></view>
+            </view>
+            <text class="wuxing-count">{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 流盘信息 -->
+      <view class="result-content" wx:if="{{activeResultTab === 'liupan'}}">
+        <view class="liupan-info" wx:if="{{baziResult.liupan}}">
+          <view class="liupan-item">
+            <text class="liupan-label">当前大运</text>
+            <text class="liupan-value">{{baziResult.liupan.currentDayun.gan}}{{baziResult.liupan.currentDayun.zhi}}</text>
+          </view>
+          <view class="liupan-item">
+            <text class="liupan-label">当前流年</text>
+            <text class="liupan-value">{{baziResult.liupan.liunian.label}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

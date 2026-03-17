@@ -1,0 +1,84 @@
+<!--pages/dream-chat/dream-chat.wxml-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <view class="back-btn" bindtap="onBack">‹</view>
+      <text class="navbar-title">周公解梦</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
+
+  <!-- 聊天内容区域 -->
+  <scroll-view class="chat-container" scroll-y scroll-into-view="{{scrollToView}}" enhanced show-scrollbar="{{false}}">
+    <!-- 欢迎消息 -->
+    <view class="message-item ai-message">
+      <view class="avatar">
+        <text class="avatar-icon">🌙</text>
+      </view>
+      <view class="message-content">
+        <text class="message-text">您好，我是周公解梦助手。请告诉我您梦见了什么，我来为您解析梦境的含义。</text>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view wx:for="{{messages}}" wx:key="id" id="msg-{{item.id}}" class="message-item {{item.type}}-message">
+      <!-- AI消息 -->
+      <block wx:if="{{item.type === 'ai'}}">
+        <view class="avatar">
+          <text class="avatar-icon">🌙</text>
+        </view>
+        <view class="message-content">
+          <text class="message-text">{{item.content}}</text>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+      </block>
+      
+      <!-- 用户消息 -->
+      <block wx:if="{{item.type === 'user'}}">
+        <view class="message-content user-content">
+          <text class="message-text">{{item.content}}</text>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+        <view class="avatar user-avatar">
+          <text class="avatar-icon">👤</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 加载中提示 -->
+    <view wx:if="{{isLoading}}" class="message-item ai-message">
+      <view class="avatar">
+        <text class="avatar-icon">🌙</text>
+      </view>
+      <view class="message-content loading-content">
+        <view class="loading-dots">
+          <view class="dot"></view>
+          <view class="dot"></view>
+          <view class="dot"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view id="bottom-anchor" style="height: 20rpx;"></view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="input-wrapper">
+      <input 
+        class="message-input" 
+        placeholder="请输入您的梦境..."
+        placeholder-class="input-placeholder"
+        value="{{inputValue}}"
+        bindinput="onInputChange"
+        bindconfirm="onSend"
+        confirm-type="send"
+      />
+      <view class="send-btn {{inputValue ? 'active' : ''}}" bindtap="onSend">
+        <text class="send-icon">发送</text>
+      </view>
+    </view>
+  </view>
+</view>

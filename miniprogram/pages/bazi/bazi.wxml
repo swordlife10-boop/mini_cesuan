@@ -1,0 +1,40 @@
+<!--pages/bazi/bazi.wxml-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <view class="back-btn" bindtap="onBack">‹</view>
+      <text class="navbar-title">八字测算</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
+
+  <view class="content-area">
+    <!-- 用户列表 -->
+    <view class="card">
+      <view class="card-title">选择用户</view>
+      <view class="user-list-container">
+        <scroll-view class="user-list" scroll-x wx:if="{{userList.length > 0}}">
+          <view
+            class="user-item {{selectedUserId === item.id ? 'selected' : ''}}"
+            wx:for="{{userList}}"
+            wx:key="id"
+            data-user-id="{{item.id}}"
+            bindtap="onSelectUser"
+          >
+            <view class="user-avatar">
+              <text>{{item.emoji || item.name.substr(0, 1)}}</text>
+            </view>
+            <text class="user-name">{{item.name}}</text>
+          </view>
+        </scroll-view>
+        <view class="empty-tip" wx:else>暂无用户，请添加</view>
+      </view>
+    </view>
+
+    <!-- 开始测算按钮 -->
+    <button class="calc-btn" bindtap="onCalculate" loading="{{isCalculating}}">
+      {{isCalculating ? '计算中...' : '开始测算'}}
+    </button>
+  </view>
+</view>

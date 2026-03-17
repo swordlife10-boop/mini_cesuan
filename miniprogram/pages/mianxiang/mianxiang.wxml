@@ -1,0 +1,48 @@
+<!--pages/mianxiang/mianxiang.wxml-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <view class="back-btn" bindtap="onBack">‹</view>
+      <text class="navbar-title">面相</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
+
+  <view class="content-area">
+    <!-- 顶部标题区域 -->
+    <view class="header-section">
+      <text class="main-title">面相分析</text>
+      <text class="subtitle">AI智能面相分析，解读五官运势</text>
+    </view>
+
+    <!-- 上传照片区域 -->
+    <view class="upload-card">
+      <view class="upload-icon">📷</view>
+      <text class="upload-title">上传照片</text>
+      <text class="upload-desc">上传正面清晰照片，AI智能分析面相</text>
+      <button class="upload-btn" bindtap="onUploadPhoto">选择照片</button>
+    </view>
+
+    <!-- 功能列表 -->
+    <view class="features-card">
+      <view class="card-title">分析项目</view>
+      <view class="feature-list">
+        <view class="feature-item" wx:for="{{features}}" wx:key="name" bindtap="onFeatureTap" data-name="{{item.name}}">
+          <text class="feature-icon">{{item.icon}}</text>
+          <view class="feature-info">
+            <text class="feature-name">{{item.name}}</text>
+            <text class="feature-desc">{{item.desc}}</text>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 开发中提示 -->
+    <view class="dev-tip">
+      <text class="tip-icon">🚧</text>
+      <text class="tip-text">面相功能正在开发中，敬请期待</text>
+    </view>
+  </view>
+</view>

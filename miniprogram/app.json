@@ -1,38 +1,71 @@
 {
   "pages": [
-    "pages/loading/loading",
     "pages/query/query",
+    "pages/shengchen/shengchen",
+    "pages/bazi-query/bazi-query",
+    "pages/mianxiang/mianxiang",
+    "pages/dream/dream",
+    "pages/dream-chat/dream-chat",
+    "pages/loading/loading",
+    "pages/mbti/mbti",
+    "pages/constellation/constellation",
+    "pages/ai-chat/ai-chat",
     "pages/profile/profile",
+    "pages/interpret/interpret",
     "pages/user-edit/user-edit"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#FF6B9D",
-    "navigationBarTitleText": "个人运势测算",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#F7F8FA"
+    "navigationStyle": "custom",
+    "backgroundColor": "#FFFFFF"
   },
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#FF6B9D",
+    "selectedColor": "#4A90E2",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "black",
     "list": [
       {
         "pagePath": "pages/query/query",
-        "text": "查询",
-        "iconPath": "assets/icons/search.png",
-        "selectedIconPath": "assets/icons/search-active.png"
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/mbti/mbti",
+        "text": "MBTI测试",
+        "iconPath": "assets/icons/mbti.png",
+        "selectedIconPath": "assets/icons/mbti-active.png"
+      },
+      {
+        "pagePath": "pages/ai-chat/ai-chat",
+        "text": "AI解析",
+        "iconPath": "assets/icons/ai-chat.png",
+        "selectedIconPath": "assets/icons/ai-chat-active.png"
+      },
+      {
+        "pagePath": "pages/constellation/constellation",
+        "text": "星座解析",
+        "iconPath": "assets/icons/constellation.png",
+        "selectedIconPath": "assets/icons/constellation-active.png"
       },
       {
         "pagePath": "pages/profile/profile",
-        "text": "个人中心",
-        "iconPath": "assets/icons/user.png",
-        "selectedIconPath": "assets/icons/user-active.png"
+        "text": "个人",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
       }
     ]
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json",
-  "lazyCodeLoading": "requiredComponents"
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于获取当前位置的天气信息"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ]
 }

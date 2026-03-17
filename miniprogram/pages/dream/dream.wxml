@@ -1,0 +1,111 @@
+<!--pages/dream/dream.wxml-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <view class="back-btn" bindtap="onBack">‹</view>
+      <text class="navbar-title">周公解梦</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
+
+  <view class="content">
+    <!-- 输入区域（置顶） -->
+    <view class="input-area">
+      <view class="input-wrapper">
+        <input
+          class="message-input"
+          placeholder="请输入您的梦境..."
+          placeholder-class="input-placeholder"
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+          bindconfirm="onSearch"
+          confirm-type="send"
+        />
+        <view class="send-btn {{searchKeyword ? 'active' : ''}}" bindtap="onSearch">
+          <text class="send-icon">发送</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门梦境和梦境分类并列 -->
+    <view class="main-sections" wx:if="{{!searchResult}}">
+      <!-- 热门梦境 -->
+      <view class="hot-dreams-section">
+        <view class="section-title">
+          <text class="title-icon">🔥</text>
+          <text class="title-text">热门梦境</text>
+        </view>
+        <view class="dream-tags">
+          <text
+            class="dream-tag"
+            wx:for="{{hotDreams}}"
+            wx:key="index"
+            data-keyword="{{item}}"
+            bindtap="onTagTap"
+          >
+            {{item}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 梦境分类 -->
+      <view class="categories-section">
+        <view class="section-title">
+          <text class="title-icon">📚</text>
+          <text class="title-text">梦境分类</text>
+        </view>
+        <view class="category-grid">
+          <view
+            class="category-item"
+            wx:for="{{categories}}"
+            wx:key="id"
+            data-category="{{item.id}}"
+            bindtap="onCategoryTap"
+          >
+            <text class="category-icon">{{item.icon}}</text>
+            <text class="category-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 文化兴趣研究 -->
+      <view class="culture-section">
+        <view class="section-title">
+          <text class="title-icon">🎭</text>
+          <text class="title-text">文化兴趣研究</text>
+        </view>
+        <view class="culture-grid">
+          <view
+            class="culture-item"
+            wx:for="{{cultureItems}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="onCultureTap"
+          >
+            <text class="culture-icon">{{item.icon}}</text>
+            <text class="culture-name">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 搜索结果 -->
+    <view class="result-section" wx:if="{{searchResult}}">
+      <view class="section-title">
+        <text class="title-icon">📜</text>
+        <text class="title-text">解梦结果</text>
+      </view>
+      <view class="result-card">
+        <view class="result-keyword">🌙 {{searchResult.keyword}}</view>
+        <view class="result-content">{{searchResult.interpretation}}</view>
+        <view class="result-tips">
+          <text class="tips-title">吉凶预示：</text>
+          <text class="tips-content">{{searchResult.fortune}}</text>
+        </view>
+      </view>
+    </view>
+
+  </view>
+</view>

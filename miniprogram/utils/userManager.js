@@ -15,16 +15,42 @@ function generateId() {
 }
 
 /**
+ * 随机生成表情包头像
+ * @returns {string} 表情符号
+ */
+function generateRandomEmoji() {
+  const emojis = [
+    '😀', '😃', '😄', '😁', '😆', '😅', '😂', '🤣', '🥲', '😊',
+    '😇', '🙂', '🙃', '😉', '😌', '😍', '🥰', '😘', '😗', '😙',
+    '😚', '😋', '😛', '😝', '😜', '🤪', '🤨', '🧐', '🤓', '😎',
+    '🥸', '🤩', '🥳', '😏', '😒', '😞', '😔', '😟', '😕', '🙁',
+    '☹️', '😮', '😯', '😲', '🥺', '🥵', '🥶', '😳', '🥴', '😱',
+    '😨', '😰', '😬', '😩', '😢', '😭', '😤', '😠', '😡', '🤬',
+    '🐶', '🐱', '🐭', '🐹', '🐰', '🦊', '🦝', '🐻', '🐼', '🐻‍❄️',
+    '🐨', '🐯', '🦁', '🐮', '🐷', '🐽', '🐸', '🐵', '🙈', '🙉',
+    '🙊', '🐒', '🐔', '🐧', '🐦', '🐤', '🐣', '🐥', '🦆', '🦢',
+    '🦉', '🦤', '🦩', '🦚', '🦜', '🦕', '🦥', '🦖', '🐺', '🐉'
+  ];
+  return emojis[Math.floor(Math.random() * emojis.length)];
+}
+
+/**
  * 验证用户数据
  * @param {Object} userData - 用户数据
  * @throws {Error} 验证失败时抛出异常
  */
 function validateUserData(userData) {
+  console.log('=== validateUserData called ===');
+  console.log('userData:', JSON.stringify(userData, null, 2));
+  
   // 必填字段检查
   const requiredFields = ['name', 'gender', 'dateType', 'birthYear', 'birthMonth', 'birthDay', 'birthHour', 'birthMinute'];
   
   for (const field of requiredFields) {
-    if (userData[field] == null) {
+    const value = userData[field];
+    console.log(`checking field ${field}:`, value, typeof value);
+    if (value == null || value === undefined) {
+      console.error(`validation failed: missing field ${field}`);
       throw new Error(`缺少必填字段: ${field}`);
     }
   }
@@ -71,11 +97,21 @@ function validateUserData(userData) {
  * @returns {Object} 添加后的用户对象（包含id和时间戳）
  */
 function addUser(userData) {
+  console.log('=== addUser called ===');
+  console.log('userData:', JSON.stringify(userData, null, 2));
+  
   // 验证用户数据
-  validateUserData(userData);
+  try {
+    validateUserData(userData);
+    console.log('validateUserData passed');
+  } catch (error) {
+    console.error('validateUserData failed:', error.message);
+    throw error;
+  }
 
   // 获取现有用户列表
   const users = getUsers();
+  console.log('current users count:', users.length);
 
   // 检查用户数量限制
   if (users.length >= MAX_USER_COUNT) {
@@ -86,9 +122,11 @@ function addUser(userData) {
   const newUser = {
     id: generateId(),
     ...userData,
+    emoji: generateRandomEmoji(), // 添加随机表情头像
     createdAt: Date.now(),
     updatedAt: Date.now()
   };
+  console.log('new user created:', newUser);
 
   // 添加到列表
   users.push(newUser);
@@ -96,7 +134,9 @@ function addUser(userData) {
   // 保存到本地存储
   try {
     wx.setStorageSync(STORAGE_KEY, users);
+    console.log('user saved to storage');
   } catch (error) {
+    console.error('save to storage failed:', error);
     throw new Error('保存失败，请稍后重试');
   }
 

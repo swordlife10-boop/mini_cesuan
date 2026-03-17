@@ -1,0 +1,327 @@
+<!--pages/bazi-query/bazi-query.wxml-->
+<view class="container">
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar">
+    <view class="navbar-content">
+      <view class="back-btn" bindtap="onBack">‹</view>
+      <text class="navbar-title">八字测算</text>
+      <view class="placeholder"></view>
+    </view>
+  </view>
+  
+  <!-- 中间展示区（白色背景） -->
+  <view class="content-area">
+    <!-- 用户选择模块 -->
+    <view class="card user-select-card">
+      <view class="user-select-row">
+        <scroll-view class="user-list-scroll" scroll-x wx:if="{{userList.length > 0}}">
+          <view
+            class="user-item {{selectedUserId === item.id ? 'selected' : ''}}"
+            wx:for="{{userList}}"
+            wx:key="id"
+            data-user-id="{{item.id}}"
+            bindtap="onSelectUser"
+          >
+            <text class="user-item-avatar">{{item.emoji || item.name.substr(0, 1)}}</text>
+            <text class="user-item-name">{{item.name}}</text>
+          </view>
+        </scroll-view>
+        <view class="add-user-btn" bindtap="onAddUser">
+          <text class="add-icon">+</text>
+          <text class="add-text">其他姓名</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 模块3：查询按钮模块 (4份高度) -->
+    <view class="query-module module-4">
+      <!-- 查询按钮区域 -->
+      <view class="query-button-area">
+        <button class="query-btn-left" bindtap="onQuery" loading="{{isCalculating}}">
+          {{isCalculating ? '计算中...' : '八字测算'}}
+        </button>
+        <view class="query-info" wx:if="{{selectedUserInfo}}">
+          <text class="query-info-label">被测者：<text class="query-info-value">{{selectedUserInfo.name}}</text></text>
+          <text class="query-info-label">农历生日：<text class="query-info-value">{{selectedUserInfo.displayLunarDate}}</text></text>
+        </view>
+      </view>
+
+      <!-- 结果tab切换 -->
+      <view class="result-tabs" wx:if="{{baziResult}}">
+        <view 
+          class="result-tab {{activeResultTab === 'bazi' ? 'active' : ''}}" 
+          data-tab="bazi" 
+          bindtap="onResultTabChange"
+        >
+          八字排盘
+        </view>
+        <view 
+          class="result-tab {{activeResultTab === 'relation' ? 'active' : ''}}" 
+          data-tab="relation" 
+          bindtap="onResultTabChange"
+        >
+          天干地支关系
+        </view>
+        <view 
+          class="result-tab {{activeResultTab === 'wuxing' ? 'active' : ''}}" 
+          data-tab="wuxing" 
+          bindtap="onResultTabChange"
+        >
+          五行分析
+        </view>
+        <view 
+          class="result-tab {{activeResultTab === 'liupan' ? 'active' : ''}}" 
+          data-tab="liupan" 
+          bindtap="onResultTabChange"
+        >
+          流盘信息
+        </view>
+      </view>
+
+      <!-- 结果展示区 -->
+      <view class="result-area" wx:if="{{baziResult}}">
+        <!-- 八字排盘tab -->
+        <view class="result-content" wx:if="{{activeResultTab === 'bazi'}}">
+          <!-- 专业八字表格 -->
+        <view class="bazi-table">
+          <!-- 表头 -->
+          <view class="table-row header-row">
+            <view class="table-cell label-cell header-cell">　</view>
+            <view class="table-cell header-cell">年柱</view>
+            <view class="table-cell header-cell">月柱</view>
+            <view class="table-cell header-cell">日柱</view>
+            <view class="table-cell header-cell">时柱</view>
+          </view>
+
+          <!-- 十神行 -->
+          <view class="table-row">
+            <view class="table-cell label-cell">十神</view>
+            <view class="table-cell">{{baziResult.yearPillar.shiShen}}</view>
+            <view class="table-cell">{{baziResult.monthPillar.shiShen}}</view>
+            <view class="table-cell day-master">日主</view>
+            <view class="table-cell">{{baziResult.hourPillar.shiShen}}</view>
+          </view>
+
+          <!-- 天干行 -->
+          <view class="table-row">
+            <view class="table-cell label-cell">天干</view>
+            <view class="table-cell gan-cell" data-element="{{baziResult.yearPillar.ganElement}}">
+              {{baziResult.yearPillar.heavenlyStem}}
+            </view>
+            <view class="table-cell gan-cell" data-element="{{baziResult.monthPillar.ganElement}}">
+              {{baziResult.monthPillar.heavenlyStem}}
+            </view>
+            <view class="table-cell gan-cell day-gan" data-element="{{baziResult.dayPillar.ganElement}}">
+              {{baziResult.dayPillar.heavenlyStem}}
+            </view>
+            <view class="table-cell gan-cell" data-element="{{baziResult.hourPillar.ganElement}}">
+              {{baziResult.hourPillar.heavenlyStem}}
+            </view>
+          </view>
+
+          <!-- 地支行 -->
+          <view class="table-row">
+            <view class="table-cell label-cell">地支</view>
+            <view class="table-cell zhi-cell" data-element="{{baziResult.yearPillar.zhiElement}}">
+              {{baziResult.yearPillar.earthlyBranch}}
+            </view>
+            <view class="table-cell zhi-cell" data-element="{{baziResult.monthPillar.zhiElement}}">
+              {{baziResult.monthPillar.earthlyBranch}}
+            </view>
+            <view class="table-cell zhi-cell" data-element="{{baziResult.dayPillar.zhiElement}}">
+              {{baziResult.dayPillar.earthlyBranch}}
+            </view>
+            <view class="table-cell zhi-cell" data-element="{{baziResult.hourPillar.zhiElement}}">
+              {{baziResult.hourPillar.earthlyBranch}}
+            </view>
+          </view>
+
+          <!-- 藏干行 -->
+          <view class="table-row canggan-row">
+            <view class="table-cell label-cell">藏干</view>
+            <view class="table-cell canggan-cell">
+              <view wx:for="{{baziResult.yearPillar.cangGan}}" wx:key="gan" class="canggan-item">
+                {{item.gan}}·{{item.element}}
+              </view>
+            </view>
+            <view class="table-cell canggan-cell">
+              <view wx:for="{{baziResult.monthPillar.cangGan}}" wx:key="gan" class="canggan-item">
+                {{item.gan}}·{{item.element}}
+              </view>
+            </view>
+            <view class="table-cell canggan-cell">
+              <view wx:for="{{baziResult.dayPillar.cangGan}}" wx:key="gan" class="canggan-item">
+                {{item.gan}}·{{item.element}}
+              </view>
+            </view>
+            <view class="table-cell canggan-cell">
+              <view wx:for="{{baziResult.hourPillar.cangGan}}" wx:key="gan" class="canggan-item">
+                {{item.gan}}·{{item.element}}
+              </view>
+            </view>
+          </view>
+
+          <!-- 支神行 -->
+          <view class="table-row canggan-row">
+            <view class="table-cell label-cell">支神</view>
+            <view class="table-cell canggan-cell">
+              <view wx:for="{{baziResult.yearPillar.cangGan}}" wx:key="gan" class="canggan-item">
+                {{item.shiShen}}
+              </view>
+            </view>
+            <view class="table-cell canggan-cell">
+              <view wx:for="{{baziResult.monthPillar.cangGan}}" wx:key="gan" class="canggan-item">
+                {{item.shiShen}}
+              </view>
+            </view>
+            <view class="table-cell canggan-cell">
+              <view wx:for="{{baziResult.dayPillar.cangGan}}" wx:key="gan" class="canggan-item">
+                {{item.shiShen}}
+              </view>
+            </view>
+            <view class="table-cell canggan-cell">
+              <view wx:for="{{baziResult.hourPillar.cangGan}}" wx:key="gan" class="canggan-item">
+                {{item.shiShen}}
+              </view>
+            </view>
+          </view>
+
+          <!-- 纳音行 -->
+          <view class="table-row">
+            <view class="table-cell label-cell">纳音</view>
+            <view class="table-cell">{{baziResult.yearPillar.nayin}}</view>
+            <view class="table-cell">{{baziResult.monthPillar.nayin}}</view>
+            <view class="table-cell">{{baziResult.dayPillar.nayin}}</view>
+            <view class="table-cell">{{baziResult.hourPillar.nayin}}</view>
+          </view>
+
+          <!-- 空亡行 -->
+          <view class="table-row" wx:if="{{baziResult.kongWang}}">
+            <view class="table-cell label-cell">空亡</view>
+            <view class="table-cell" colspan="4">
+              {{baziResult.kongWang[0]}}{{baziResult.kongWang[1]}}
+            </view>
+          </view>
+
+          <!-- 地势行 -->
+          <view class="table-row">
+            <view class="table-cell label-cell">地势</view>
+            <view class="table-cell">{{baziResult.yearPillar.diShi}}</view>
+            <view class="table-cell">{{baziResult.monthPillar.diShi}}</view>
+            <view class="table-cell">{{baziResult.dayPillar.diShi}}</view>
+            <view class="table-cell">{{baziResult.hourPillar.diShi}}</view>
+          </view>
+
+          <!-- 自坐行 -->
+          <view class="table-row">
+            <view class="table-cell label-cell">自坐</view>
+            <view class="table-cell">{{baziResult.yearPillar.ziZuo}}</view>
+            <view class="table-cell">{{baziResult.monthPillar.ziZuo}}</view>
+            <view class="table-cell">{{baziResult.dayPillar.ziZuo}}</view>
+            <view class="table-cell">{{baziResult.hourPillar.ziZuo}}</view>
+          </view>
+
+          <!-- 神煞行 -->
+          <view class="table-row shensha-row">
+            <view class="table-cell label-cell">神煞</view>
+            <view class="table-cell shensha-cell">
+              <text wx:for="{{baziResult.yearPillar.shenSha}}" wx:key="*this" class="shensha-item">{{item}}</text>
+            </view>
+            <view class="table-cell shensha-cell">
+              <text wx:for="{{baziResult.monthPillar.shenSha}}" wx:key="*this" class="shensha-item">{{item}}</text>
+            </view>
+            <view class="table-cell shensha-cell">
+              <text wx:for="{{baziResult.dayPillar.shenSha}}" wx:key="*this" class="shensha-item">{{item}}</text>
+            </view>
+            <view class="table-cell shensha-cell">
+              <text wx:for="{{baziResult.hourPillar.shenSha}}" wx:key="*this" class="shensha-item">{{item}}</text>
+            </view>
+          </view>
+          </view>
+        </view>
+
+        <!-- 天干地支关系tab -->
+        <view class="result-content" wx:if="{{activeResultTab === 'relation'}}">
+          <!-- 天干地支关系 -->
+        <view class="relations-section" wx:if="{{baziResult.ganRelations || baziResult.zhiRelations}}">
+          <view class="relation-title">天干地支关系</view>
+          
+          <!-- 天干合化 -->
+          <view class="relation-item" wx:if="{{baziResult.ganRelations.he.length > 0}}">
+            <text class="relation-label">天干：</text>
+            <text>{{baziResult.ganRelations.he.join('、')}}</text>
+          </view>
+          
+          <!-- 地支关系 -->
+          <view class="relation-item" wx:if="{{baziResult.zhiRelations}}">
+            <text class="relation-label">地支：</text>
+            <text>
+              {{baziResult.zhiRelations.xing.join('、')}}
+              {{baziResult.zhiRelations.chong.join('、')}}
+              {{baziResult.zhiRelations.he.join('、')}}
+              {{baziResult.zhiRelations.hai.join('、')}}
+              {{baziResult.zhiRelations.po.join('、')}}
+            </text>
+          </view>
+          </view>
+        </view>
+
+        <!-- 五行分析tab -->
+        <view class="result-content" wx:if="{{activeResultTab === 'wuxing'}}">
+          <!-- 五行分析 -->
+          <view class="wuxing" wx:if="{{baziResult.wuxingList}}">
+            <view class="wuxing-item" wx:for="{{baziResult.wuxingList}}" wx:key="name">
+            <text class="element">{{item.name}}：</text>
+            <text class="count">{{item.count}}</text>
+          </view>
+          </view>
+        </view>
+
+        <!-- 流盘信息tab -->
+        <view class="result-content" wx:if="{{activeResultTab === 'liupan'}}">
+          <!-- 流盘信息 -->
+          <view class="liupan" wx:if="{{baziResult.liupan}}">
+            <!-- 当前大运 -->
+          <view class="liupan-section">
+            <view class="section-title">当前大运</view>
+            <view class="dayun-current">
+              <view class="dayun-pillar">{{baziResult.liupan.currentDayun.gan}}{{baziResult.liupan.currentDayun.zhi}}</view>
+              <view class="dayun-info">
+                <text class="dayun-age">{{baziResult.liupan.currentDayun.startAge}}-{{baziResult.liupan.currentDayun.endAge}}岁</text>
+                <text class="dayun-year">{{baziResult.liupan.currentDayun.startYear}}-{{baziResult.liupan.currentDayun.endYear}}年</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 当前流年 -->
+          <view class="liupan-section">
+            <view class="section-title">当前流年</view>
+            <view class="liunian-item">
+              <text class="liunian-label">{{baziResult.liupan.liunian.label}}</text>
+            </view>
+          </view>
+
+          <!-- 当前流月 -->
+          <view class="liupan-section">
+            <view class="section-title">当前流月</view>
+            <view class="liuyue-item">
+              <text class="liuyue-label">{{baziResult.liupan.liuyue.label}}</text>
+            </view>
+          </view>
+
+          <!-- 近3年流年 -->
+          <view class="liupan-section">
+            <view class="section-title">近3年流年</view>
+            <view class="liunian-list">
+              <view class="liunian-year-item" wx:for="{{baziResult.liupan.liunianList}}" wx:key="year">
+                <text class="year-num">{{item.year}}</text>
+                <text class="year-pillar">{{item.gan}}{{item.zhi}}</text>
+              </view>
+            </view>
+          </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
